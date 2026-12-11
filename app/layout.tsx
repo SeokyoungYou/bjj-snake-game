@@ -3,22 +3,21 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "@/styles/globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { getBaseUrl } from "@/lib/metaData";
+import { BASE_URL } from "@/lib/metaData";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = await getBaseUrl();
+export function generateMetadata(): Metadata {
   return {
     title: "BJJ Snake Game",
     description: "Progress from White Belt to Black Belt in this snake game!",
     icons: {
-      icon: `${baseUrl}/favicon.ico`,
+      icon: `${BASE_URL}/favicon.ico`,
     },
     openGraph: {
       images: [
         {
-          url: `${baseUrl}/og-image.png`,
+          url: `${BASE_URL}/og-image.png`,
         },
       ],
     },
